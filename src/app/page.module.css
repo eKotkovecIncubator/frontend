@@ -1,0 +1,20 @@
+.page {
+  display: grid;
+  gap: 1rem;
+  width: min(100% - 2rem, 40rem);
+  margin: 4rem auto;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  color: #1769aa;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
