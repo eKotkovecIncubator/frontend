@@ -7,28 +7,30 @@ import { Provider as ReduxProvider } from 'react-redux';
 import { makeStore } from './store';
 
 type ProvidersProps = {
-  children: ReactNode;
+    children: ReactNode;
 };
 
 export function Providers({ children }: ProvidersProps) {
-  const [store] = useState(makeStore);
-  const [queryClient] = useState(
-    () =>
-      new QueryClient({
-        defaultOptions: {
-          queries: {
-            staleTime: 60_000,
-          },
-        },
-      }),
-  );
+    const [store] = useState(makeStore);
+    const [queryClient] = useState(
+        () =>
+            new QueryClient({
+                defaultOptions: {
+                    queries: {
+                        staleTime: 60_000,
+                    },
+                },
+            }),
+    );
 
-  return (
-    <ReduxProvider store={store}>
-      <QueryClientProvider client={queryClient}>
-        {children}
-        {process.env.NODE_ENV === 'development' && <ReactQueryDevtools initialIsOpen={false} />}
-      </QueryClientProvider>
-    </ReduxProvider>
-  );
+    return (
+        <ReduxProvider store={store}>
+            <QueryClientProvider client={queryClient}>
+                {children}
+                {process.env.NODE_ENV === 'development' && (
+                    <ReactQueryDevtools initialIsOpen={false} />
+                )}
+            </QueryClientProvider>
+        </ReduxProvider>
+    );
 }

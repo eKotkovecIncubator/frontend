@@ -1,38 +1,42 @@
 {
-  "name": "frontend",
-  "version": "0.1.0",
-  "private": true,
-  "packageManager": "pnpm@12.29.0",
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint .",
-    "lint:css": "stylelint \"src/**/*.{css,scss}\"",
-    "format": "prettier --write .",
-    "format:check": "prettier --check ."
-  },
-  "dependencies": {
-    "@reduxjs/toolkit": "^2.16.0",
-    "@tanstack/react-query": "^5.108.7",
-    "next": "16.5.1",
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "react-hook-form": "^7.93.0",
-    "react-redux": "^9.3.1"
-  },
-  "devDependencies": {
-    "@tanstack/react-query-devtools": "^5.108.7",
-    "@types/node": "^24",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9.39.5",
-    "eslint-config-next": "16.5.1",
-    "eslint-config-prettier": "^10.2.0",
-    "prettier": "^3.10.2",
-    "sass": "^1.109.0",
-    "stylelint": "^18.2.0",
-    "stylelint-config-standard-scss": "^18.0.0",
-    "typescript": "^5"
-  }
+    "name": "frontend",
+    "version": "0.1.0",
+    "private": true,
+    "packageManager": "pnpm@12.29.0",
+    "scripts": {
+        "dev": "next dev",
+        "build": "next build",
+        "start": "next start",
+        "lint": "eslint .",
+        "lint:fix": "eslint . --fix",
+        "lint:css": "stylelint \"src/**/*.{css,scss}\"",
+        "lint:css:fix": "stylelint \"src/**/*.{css,scss}\" --fix",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "typecheck": "next typegen && tsc --noEmit",
+        "check": "pnpm lint && pnpm lint:css && pnpm format:check && pnpm typecheck"
+    },
+    "dependencies": {
+        "@reduxjs/toolkit": "^2.16.0",
+        "@tanstack/react-query": "^5.108.7",
+        "next": "16.5.1",
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "react-hook-form": "^7.93.0",
+        "react-redux": "^9.3.1"
+    },
+    "devDependencies": {
+        "@tanstack/react-query-devtools": "^5.108.7",
+        "@types/node": "^24",
+        "@types/react": "^19",
+        "@types/react-dom": "^19",
+        "eslint": "^9.39.5",
+        "eslint-config-next": "16.5.1",
+        "eslint-config-prettier": "^10.2.0",
+        "prettier": "^3.10.2",
+        "sass": "^1.109.0",
+        "stylelint": "^18.2.0",
+        "stylelint-config-standard-scss": "^18.0.0",
+        "typescript": "^5"
+    }
 }

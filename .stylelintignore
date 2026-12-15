@@ -1,7 +1,12 @@
 node_modules
 .next
+next-env.d.ts
 out
 dist
 build
+.turbo
+.vercel
 pnpm-lock.yaml
 coverage
+playwright-report
+test-results

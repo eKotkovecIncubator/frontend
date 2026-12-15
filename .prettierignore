@@ -1,11 +1,16 @@
 node_modules
 .next
+next-env.d.ts
 out
 dist
 build
+.turbo
+.vercel
 .idea
 AGENTS.md
 coverage
+playwright-report
+test-results
 *.min.js
 *.min.css
 pnpm-lock.yaml

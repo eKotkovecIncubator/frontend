@@ -1,4 +1,4 @@
-import type {ReactNode} from 'react';
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import styles from './PlaceholderPage.module.css';
 
@@ -8,7 +8,7 @@ type PlaceholderPageProps = {
     children?: ReactNode;
 };
 
-export function PlaceholderPage({title, description, children}: PlaceholderPageProps) {
+export function PlaceholderPage({ title, description, children }: PlaceholderPageProps) {
     return (
         <main className={styles.page}>
             <Link href="/" className={styles.backLink}>
