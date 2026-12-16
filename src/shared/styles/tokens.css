@@ -1,0 +1,89 @@
+:root {
+    /* Accent */
+    --color-accent-100: #73a5ff;
+    --color-accent-300: #4c8dff;
+    --color-accent-500: #397df6;
+    --color-accent-700: #2f68cc;
+    --color-accent-900: #234e99;
+
+    /* Success */
+    --color-success-100: #80ffbf;
+    --color-success-300: #22e584;
+    --color-success-500: #14cc70;
+    --color-success-700: #0f9954;
+    --color-success-900: #0a6638;
+
+    /* Danger */
+    --color-danger-100: #ff8099;
+    --color-danger-300: #f23d61;
+    --color-danger-500: #cc1439;
+    --color-danger-700: #990f2b;
+    --color-danger-900: #660a1d;
+
+    /* Warning */
+    --color-warning-100: #ffd073;
+    --color-warning-300: #e5ac39;
+    --color-warning-500: #d99000;
+    --color-warning-700: #960;
+    --color-warning-900: #640;
+
+    /* Dark */
+    --color-dark-100: #4c4c4c;
+    --color-dark-300: #333;
+    --color-dark-500: #171717;
+    --color-dark-700: #0d0d0d;
+    --color-dark-900: #000;
+
+    /* Light */
+    --color-light-100: #fff;
+    --color-light-300: #f7fbff;
+    --color-light-500: #edf3fa;
+    --color-light-700: #d5dae0;
+    --color-light-900: #8d9094;
+
+    /* Semantic colors */
+    --color-primary: var(--color-accent-500);
+    --color-text-primary: var(--color-light-100);
+    --color-background: var(--color-dark-700);
+
+    /* Figma text styles: font size, line height, and weight. */
+    --font-size-large: 26px;
+    --line-height-large: 36px;
+    --font-weight-large: 600;
+    --font-size-h1: 20px;
+    --line-height-h1: 36px;
+    --font-weight-h1: 700;
+    --font-size-h2: 18px;
+    --line-height-h2: 24px;
+    --font-weight-h2: 700;
+    --font-size-h3: 16px;
+    --line-height-h3: 24px;
+    --font-weight-h3: 600;
+    --font-size-regular-text-16: 16px;
+    --line-height-regular-text-16: 24px;
+    --font-weight-regular-text-16: 400;
+    --font-size-bold-text-16: 16px;
+    --line-height-bold-text-16: 24px;
+    --font-weight-bold-text-16: 700;
+    --font-size-regular-text-14: 14px;
+    --line-height-regular-text-14: 24px;
+    --font-weight-regular-text-14: 400;
+    --font-size-medium-text-14: 14px;
+    --line-height-medium-text-14: 24px;
+    --font-weight-medium-text-14: 500;
+    --font-size-bold-text-14: 14px;
+    --line-height-bold-text-14: 24px;
+    --font-weight-bold-text-14: 700;
+    --font-size-small-text: 12px;
+    --line-height-small-text: 16px;
+    --font-weight-small-text: 400;
+    --font-size-semi-bold-small-text: 12px;
+    --line-height-semi-bold-small-text: 16px;
+    --font-weight-semi-bold-small-text: 600;
+    --font-size-regular-link: 14px;
+    --line-height-regular-link: 24px;
+    --font-weight-regular-link: 400;
+    --font-size-small-link: 12px;
+    --line-height-small-link: 16px;
+    --font-weight-small-link: 400;
+}

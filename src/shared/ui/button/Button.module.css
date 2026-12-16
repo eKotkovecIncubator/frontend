@@ -1,0 +1,111 @@
+.button {
+    display: inline-flex;
+    min-width: 182px;
+    height: 36px;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 24px;
+    border: 0;
+    border-radius: 2px;
+    color: var(--color-light-100);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        background-color 120ms ease,
+        border-color 120ms ease,
+        color 120ms ease;
+}
+
+.button:focus-visible {
+    outline: 2px solid var(--color-accent-700);
+    outline-offset: 0;
+}
+
+.button:disabled {
+    cursor: not-allowed;
+}
+
+.primary {
+    background-color: var(--color-accent-500);
+}
+
+.primary:hover:not(:disabled) {
+    background-color: var(--color-accent-100);
+}
+
+.primary:active:not(:disabled) {
+    background-color: var(--color-accent-700);
+    color: var(--color-light-500);
+}
+
+.primary:disabled {
+    background-color: var(--color-accent-900);
+    color: var(--color-light-900);
+}
+
+.secondary {
+    background-color: var(--color-dark-300);
+}
+
+.secondary:hover:not(:disabled) {
+    background-color: var(--color-dark-100);
+}
+
+.secondary:active:not(:disabled) {
+    background-color: var(--color-dark-500);
+}
+
+.secondary:disabled {
+    background-color: var(--color-dark-500);
+    color: var(--color-light-900);
+}
+
+.secondary:focus-visible {
+    outline-color: var(--color-accent-300);
+}
+
+.outline {
+    border: 1px solid var(--color-accent-500);
+    background-color: transparent;
+    color: var(--color-accent-500);
+}
+
+.outline:hover:not(:disabled) {
+    border-color: var(--color-accent-100);
+    color: var(--color-accent-100);
+}
+
+.outline:active:not(:disabled) {
+    border-color: var(--color-accent-700);
+    color: var(--color-accent-700);
+}
+
+.outline:disabled {
+    border-color: var(--color-accent-900);
+    color: var(--color-accent-900);
+}
+
+.text {
+    min-width: 0;
+    padding-right: 24px;
+    padding-left: 24px;
+    background-color: transparent;
+    color: var(--color-accent-500);
+}
+
+.text:hover:not(:disabled) {
+    color: var(--color-accent-100);
+}
+
+.text:active:not(:disabled) {
+    color: var(--color-accent-700);
+}
+
+.text:disabled {
+    color: var(--color-accent-900);
+}
