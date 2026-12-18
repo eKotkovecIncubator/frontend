@@ -1,5 +1,6 @@
-FROM node:20.11-alpine AS base
-ENV COREPACK_HOME="/corepack"
+FROM node:24-alpine AS base
+ENV PNPM_HOME="/pnpm"
+ENV PATH="$PNPM_HOME:$PATH"
 RUN corepack enable && corepack prepare pnpm@12.29.0 --activate
 
 FROM base AS dependencies
@@ -11,7 +12,7 @@ FROM base AS builder
 WORKDIR /app
 COPY . .
 COPY --from=dependencies /app/node_modules ./node_modules
-RUN pnpm build:production
+RUN pnpm build
 
 FROM base AS runner
 USER node
