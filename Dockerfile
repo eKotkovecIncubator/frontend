@@ -1,15 +1,19 @@
-FROM node:20.11-alpine as dependencies
+FROM node:20.11-alpine AS base
+ENV COREPACK_HOME="/corepack"
+RUN corepack enable && corepack prepare pnpm@12.29.0 --activate
+
+FROM base AS dependencies
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 
-FROM node:20.11-alpine as builder
+FROM base AS builder
 WORKDIR /app
 COPY . .
 COPY --from=dependencies /app/node_modules ./node_modules
 RUN pnpm build:production
 
-FROM node:20.11-alpine as runner
+FROM base AS runner
 USER node
 WORKDIR /app
 ENV NODE_ENV production
