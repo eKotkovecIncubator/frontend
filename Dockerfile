@@ -1,28 +1,18 @@
-FROM node:24-alpine AS base
-ENV PNPM_HOME="/pnpm"
-ENV PATH="$PNPM_HOME:$PATH"
-RUN corepack enable && corepack prepare pnpm@12.29.0 --activate
-
-FROM base AS dependencies
+FROM node:20.11-alpine as dependencies
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 
-FROM base AS builder
+FROM node:20.11-alpine as builder
 WORKDIR /app
-COPY --from=dependencies /app/node_modules ./node_modules
 COPY . .
-ENV NEXT_TELEMETRY_DISABLED=1
-RUN pnpm build
+COPY --from=dependencies /app/node_modules ./node_modules
+RUN pnpm build:production
 
-FROM node:24-alpine AS runner
-WORKDIR /app
-ENV NODE_ENV=production \
-    NEXT_TELEMETRY_DISABLED=1 \
-    HOSTNAME="0.0.0.0" \
-    PORT=4516
-COPY --from=builder --chown=node:node /app/.next/standalone ./
-COPY --from=builder --chown=node:node /app/.next/static ./.next/static
+FROM node:20.11-alpine as runner
 USER node
-EXPOSE 4516
-CMD ["node", "server.js"]
+WORKDIR /app
+ENV NODE_ENV production
+COPY --from=builder /app/ ./
+EXPOSE 3000
+CMD ["pnpm", "start"]
