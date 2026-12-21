@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import styles from './Tabs.module.css';
 import { Tab, Tabs } from './Tabs';
 
@@ -38,12 +38,7 @@ const hiddenArgs = {
     children: { table: { disable: true } },
 };
 
-type DefaultArgs = React.ComponentProps<typeof Tabs> & {
-    value: string;
-    tabVariant: 'active' | 'inactive';
-};
-
-export const Default: StoryObj<DefaultArgs> = {
+export const Default: Story = {
     args: {
         value: 'general',
     },
@@ -57,15 +52,7 @@ export const Default: StoryObj<DefaultArgs> = {
     render: (args) => (
         <Tabs value={args.value} onValueChange={() => {}}>
             {items.map((item) => (
-                <Tab
-                    key={item.value}
-                    value={item.value}
-                    className={
-                        args.tabVariant === 'inactive' && item.value === args.value
-                            ? styles.tabInactiveDemo
-                            : undefined
-                    }
-                >
+                <Tab key={item.value} value={item.value}>
                     {item.label}
                 </Tab>
             ))}
@@ -100,36 +87,56 @@ export const Active: Story = {
 };
 
 export const Hover: Story = {
-    render: () => {
-        const [value, setValue] = useState('general');
-        return (
-            <Tabs value={value} onValueChange={(next) => next && setValue(next)}>
-                {items.map((item) => (
-                    <Tab key={item.value} value={item.value}>
-                        {item.label}
-                    </Tab>
-                ))}
-            </Tabs>
-        );
+    args: {
+        value: 'general',
     },
+    argTypes: {
+        value: {
+            control: 'inline-radio',
+            options: ['general', 'devices', 'account', 'payments'],
+        },
+        ...hiddenArgs,
+    },
+    render: (args) => (
+        <Tabs value={args.value} onValueChange={() => {}}>
+            {items.map((item) => (
+                <Tab
+                    key={item.value}
+                    value={item.value}
+                    className={item.value === args.value ? styles.tabHover : undefined}
+                >
+                    {item.label}
+                </Tab>
+            ))}
+        </Tabs>
+    ),
 };
 
 export const Focus: Story = {
-    render: () => {
-        const [value, setValue] = useState('general');
+    args: {
+        value: 'devices',
+    },
+    argTypes: {
+        value: {
+            control: 'inline-radio',
+            options: ['general', 'devices', 'account', 'payments'],
+        },
+        ...hiddenArgs,
+    },
+    render: (args) => {
         const ref = useRef<HTMLButtonElement>(null);
 
         useEffect(() => {
             ref.current?.focus();
-        }, []);
+        }, [args.value]);
 
         return (
-            <Tabs value={value} onValueChange={(next) => next && setValue(next)}>
+            <Tabs value={args.value} onValueChange={() => {}}>
                 {items.map((item) => (
                     <Tab
                         key={item.value}
                         value={item.value}
-                        ref={item.value === 'devices' ? ref : undefined}
+                        ref={item.value === args.value ? ref : undefined}
                     >
                         {item.label}
                     </Tab>
@@ -140,16 +147,28 @@ export const Focus: Story = {
 };
 
 export const Disabled: Story = {
-    render: () => {
-        const [value, setValue] = useState('general');
-        return (
-            <Tabs value={value} onValueChange={(next) => next && setValue(next)}>
-                {items.map((item) => (
-                    <Tab key={item.value} value={item.value} disabled={item.value === 'devices'}>
-                        {item.label}
-                    </Tab>
-                ))}
-            </Tabs>
-        );
+    args: {
+        value: 'devices',
     },
+    argTypes: {
+        value: {
+            control: 'inline-radio',
+            options: ['general', 'devices', 'account', 'payments'],
+        },
+        ...hiddenArgs,
+    },
+    render: (args) => (
+        <Tabs value={args.value} onValueChange={() => {}}>
+            {items.map((item) => (
+                <Tab
+                    key={item.value}
+                    value={item.value}
+                    disabled
+                    className={item.value === args.value ? styles.tabDisabledActive : undefined}
+                >
+                    {item.label}
+                </Tab>
+            ))}
+        </Tabs>
+    ),
 };

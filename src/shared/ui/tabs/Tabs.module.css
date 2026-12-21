@@ -54,12 +54,12 @@
     background-color: var(--color-accent-500);
 }
 
-.tab:hover:not(:disabled):not([aria-disabled='true']) {
-    background-color: rgb(115 165 255 / 15%);
+.tab:hover:not(:disabled, [aria-disabled='true']) {
+    background-color: color-mix(in srgb, var(--color-accent-900) 15%, transparent);
 }
 
-.tab:active:not(:disabled):not([aria-disabled='true']) {
-    background-color: rgb(35 78 153 / 15%);
+.tab:active:not(:disabled, [aria-disabled='true']) {
+    background-color: color-mix(in srgb, var(--color-accent-100) 15%, transparent);
 }
 
 .tab:focus-visible {
@@ -70,9 +70,6 @@
 
 .tab:disabled,
 .tab[aria-disabled='true'] {
-    color: var(--color-dark-100);
-    background-color: rgb(35 78 153 / 15%);
-    opacity: 0.5;
     cursor: not-allowed;
 }
 
@@ -82,5 +79,38 @@
 }
 
 .tabActiveBg {
-    background-color: rgb(115 165 255 / 15%);
+    background-color: color-mix(in srgb, var(--color-accent-100) 15%, transparent);
+}
+
+.tabHover {
+    background-color: color-mix(in srgb, var(--color-accent-900) 15%, transparent);
+}
+
+.tabInactiveDemo {
+    color: var(--color-dark-100);
+}
+
+.tabInactiveDemo::after {
+    background-color: var(--color-dark-100);
+}
+
+.tab.tabDisabledActive,
+.tab.tabDisabledActive[aria-selected='true'] {
+    color: var(--color-accent-900);
+}
+
+.tab.tabDisabledActive::after,
+.tab.tabDisabledActive[aria-selected='true']::after {
+    background-color: var(--color-accent-900);
+}
+
+.tab.tabDisabledInactive,
+.tab.tabDisabledInactive[aria-selected='true'] {
+    color: var(--color-dark-100);
+    opacity: 0.5;
+}
+
+.tab.tabDisabledInactive::after,
+.tab.tabDisabledInactive[aria-selected='true']::after {
+    background-color: var(--color-dark-100);
 }
