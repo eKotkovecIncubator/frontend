@@ -34,7 +34,7 @@
     color: var(--color-light-900);
 }
 
-.textarea:hover:not(:disabled):not(:focus) {
+.textarea:hover:not(:disabled, :focus) {
     border-color: var(--color-dark-100);
 }
 
