@@ -1,11 +1,7 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { inter } from '@/shared/styles/font';
 import { Providers } from './providers';
 import './global.css';
-
-const inter = Inter({
-    subsets: ['latin', 'cyrillic'],
-});
 
 export const metadata: Metadata = {
     title: 'Frontend project',
