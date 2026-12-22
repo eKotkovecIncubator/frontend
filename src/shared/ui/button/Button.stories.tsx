@@ -27,6 +27,7 @@ const meta = {
     parameters: {
         layout: 'centered',
     },
+    tags: ['autodocs']
 } satisfies Meta<typeof Button>;
 
 export default meta;
@@ -61,16 +62,4 @@ export const Disabled: Story = {
         variant: 'primary',
         disabled: true,
     },
-};
-
-export const Variants: Story = {
-    render: (args) => (
-        <div style={{display: 'grid', gap: 16, justifyItems: 'start'}}>
-            {(['primary', 'secondary', 'outline', 'text'] as const).map((variant) => (
-                <Button key={variant} {...args} variant={variant}>
-                    Button
-                </Button>
-            ))}
-        </div>
-    ),
 };
