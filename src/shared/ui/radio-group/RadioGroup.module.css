@@ -1,0 +1,121 @@
+.group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.groupHorizontal {
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+}
+
+.wrapper {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.wrapper:has(.radio:disabled),
+.wrapper:has(.radio[data-disabled]),
+.wrapper[data-disabled] {
+    cursor: not-allowed;
+}
+
+.wrapper:has(.radio:disabled) .label,
+.wrapper:has(.radio[data-disabled]) .label,
+.wrapper[data-disabled] .label {
+    color: var(--color-light-900);
+}
+
+.radio {
+    position: relative;
+    display: inline-flex;
+    width: 24px;
+    height: 24px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: transparent;
+    cursor: pointer;
+    outline: none;
+    transition: background-color 120ms ease;
+}
+
+.radio::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: transparent;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    transition: background-color 120ms ease;
+}
+
+.radio:hover:not(:disabled):not([data-disabled])::before {
+    background-color: var(--color-dark-300);
+}
+
+.radio:active:not(:disabled):not([data-disabled])::before {
+    background-color: var(--color-dark-100);
+}
+
+.radio:focus-visible::before {
+    background-color: var(--color-dark-500);
+}
+
+.radio:disabled,
+.radio[data-disabled] {
+    cursor: not-allowed;
+}
+
+.circle {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: 20px;
+    height: 20px;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--color-light-100);
+    border-radius: 50%;
+    background-color: transparent;
+    box-sizing: border-box;
+    transition: border-color 120ms ease;
+}
+
+.radio:disabled .circle,
+.radio[data-disabled] .circle {
+    border-color: var(--color-dark-100);
+}
+
+.indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--color-light-100);
+    transition: background-color 120ms ease;
+}
+
+.radio:disabled .indicator,
+.radio[data-disabled] .indicator {
+    background-color: var(--color-dark-100);
+}
+
+.label {
+    color: var(--color-light-100);
+    font-family: inherit;
+    font-size: var(--font-size-regular-text-14);
+    font-weight: var(--font-weight-regular-text-14);
+    line-height: var(--line-height-regular-text-14);
+}
+
+
