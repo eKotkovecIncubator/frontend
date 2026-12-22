@@ -1,0 +1,120 @@
+.wrapper {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.wrapperDisabled {
+    cursor: not-allowed;
+}
+
+.checkbox {
+    position: relative;
+    display: inline-flex;
+    width: 24px;
+    height: 24px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: transparent;
+    cursor: pointer;
+    outline: none;
+    transition: background-color 120ms ease;
+}
+
+.checkbox::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: transparent;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    transition: background-color 120ms ease;
+}
+
+.checkbox:hover:not(:disabled)::before {
+    background-color: var(--color-dark-300);
+}
+
+.checkbox:active:not(:disabled)::before {
+    background-color: var(--color-dark-100);
+}
+
+.checkbox:focus-visible::before {
+    background-color: var(--color-dark-500);
+}
+
+.checkbox:disabled {
+    cursor: not-allowed;
+}
+
+.box {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: 18px;
+    height: 18px;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--color-light-500);
+    border-radius: 2px;
+    background-color: transparent;
+    box-sizing: border-box;
+    transition:
+        border-color 120ms ease,
+        background-color 120ms ease;
+}
+
+.checkbox[data-checked] .box {
+    border-color: var(--color-light-100);
+    background-color: var(--color-dark-900);
+}
+
+.checkbox:disabled .box {
+    border-color: var(--color-light-900);
+}
+
+.checkbox[data-checked]:disabled .box {
+    border-color: var(--color-light-700);
+    background-color: var(--color-light-700);
+}
+
+.indicator {
+    display: flex;
+    width: 18px;
+    height: 18px;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-light-100);
+}
+
+.checkbox:disabled .indicator {
+    color: var(--color-dark-100);
+}
+
+.icon {
+    display: block;
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+.label {
+    color: var(--color-light-100);
+    font-family: inherit;
+    font-size: var(--font-size-regular-text-14);
+    font-weight: var(--font-weight-regular-text-14);
+    line-height: var(--line-height-regular-text-14);
+}
+
+.wrapperDisabled .label {
+    color: var(--color-light-900);
+}
