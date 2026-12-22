@@ -1,6 +1,6 @@
 'use client';
 
-import { Field } from '@base-ui/react/field';
+import { Field, type FieldControlProps } from '@base-ui/react/field';
 import type { ComponentProps } from 'react';
 import styles from './Textarea.module.css';
 
@@ -10,18 +10,22 @@ export type TextareaProps = Omit<ComponentProps<'textarea'>, 'className'> & {
     error?: string;
 };
 
-export function Textarea({ className, label, error, ...props }: TextareaProps) {
+export function Textarea({ className, label, error, disabled, ...props }: TextareaProps) {
     return (
-        <Field.Root className={styles.root}>
+        <Field.Root className={styles.root} invalid={Boolean(error)} disabled={disabled}>
             {label && <Field.Label className={styles.label}>{label}</Field.Label>}
-            <textarea
+            <Field.Control
+                render={<textarea />}
                 className={[styles.textarea, error ? styles.error : '', className]
                     .filter(Boolean)
                     .join(' ')}
-                aria-invalid={error ? true : undefined}
-                {...props}
+                {...(props as unknown as FieldControlProps)}
             />
-            {error && <Field.Error className={styles.errorText}>{error}</Field.Error>}
+            {error && (
+                <Field.Error className={styles.errorText} match>
+                    {error}
+                </Field.Error>
+            )}
         </Field.Root>
     );
 }

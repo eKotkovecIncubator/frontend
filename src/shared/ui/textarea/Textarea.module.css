@@ -1,7 +1,6 @@
 .root {
     display: flex;
     flex-direction: column;
-    gap: 4px;
     width: 100%;
 }
 
@@ -12,10 +11,14 @@
     line-height: var(--line-height-regular-text-14);
 }
 
+.root[data-disabled] .label {
+    color: var(--color-dark-100);
+}
+
 .textarea {
     width: 100%;
     min-height: 84px;
-    padding: 8px 12px;
+    padding: 5px 11px;
     border: 1px solid var(--color-dark-100);
     border-radius: 2px;
     background-color: var(--color-dark-500);
@@ -27,6 +30,7 @@
     resize: vertical;
     transition:
         border-color 120ms ease,
+        box-shadow 120ms ease,
         background-color 120ms ease;
 }
 
@@ -34,21 +38,21 @@
     color: var(--color-light-900);
 }
 
-.textarea:hover:not(:disabled, :focus) {
-    border-color: var(--color-dark-100);
-}
-
 .textarea:focus {
     outline: none;
-    border-color: var(--color-light-100);
+    border-color: transparent;
+    box-shadow: 0 0 0 2px var(--color-accent-700);
 }
 
 .textarea:disabled {
     border-color: var(--color-dark-100);
     background-color: var(--color-dark-500);
-    color: var(--color-light-900);
+    color: var(--color-dark-100);
     cursor: not-allowed;
-    opacity: 0.5;
+}
+
+.textarea:disabled::placeholder {
+    color: var(--color-dark-100);
 }
 
 .error {
@@ -57,12 +61,14 @@
 
 .error:focus {
     border-color: var(--color-danger-500);
+    box-shadow: none;
 }
 
 .errorText {
     color: var(--color-danger-500);
-    font-size: var(--font-size-small-text);
-    line-height: var(--line-height-small-text);
+    font-size: var(--font-size-regular-text-14);
+    font-weight: var(--font-weight-regular-text-14);
+    line-height: var(--line-height-regular-text-14);
 }
 
 .activeDemo {
@@ -70,7 +76,6 @@
 }
 
 .focusDemo {
-    border-color: var(--color-accent-300);
-    border-width: 2px;
-    padding: 7px 11px;
+    border-color: transparent;
+    box-shadow: 0 0 0 2px var(--color-accent-700);
 }

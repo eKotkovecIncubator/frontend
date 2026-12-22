@@ -40,6 +40,7 @@ export const Error: Story = {
     args: {
         label: 'Text-area',
         placeholder: 'Text-area',
+        defaultValue: 'Text-area',
         error: 'Error text',
     },
 };
@@ -55,6 +56,7 @@ export const Focus: Story = {
     args: {
         label: 'Text-area',
         placeholder: 'Text-area',
+        defaultValue: 'Text-area',
     },
     render: (args) => <Textarea {...args} className={styles.focusDemo} />,
 };
