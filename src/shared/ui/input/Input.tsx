@@ -3,7 +3,6 @@
 import { Field } from '@base-ui/react/field';
 import { Input as BaseInput } from '@base-ui/react/input';
 import { type ComponentProps, type ReactNode, useRef, useState } from 'react';
-import { EyeIcon, SearchIcon } from './InputIcons';
 import styles from './Input.module.css';
 
 export type InputType = 'text' | 'email' | 'password' | 'search' | 'tel' | 'url' | 'number';
@@ -47,7 +46,7 @@ export function Input({
         >
             {label && <Field.Label className={styles.label}>{label}</Field.Label>}
             <div className={controlClassNames} data-keyboard-focus={isKeyboardFocused || undefined}>
-                {isSearch && <SearchIcon className={styles.searchIcon} />}
+                {isSearch && <span className={styles.searchIcon} aria-hidden="true" />}
                 <BaseInput
                     {...props}
                     className={styles.input}
@@ -81,12 +80,12 @@ export function Input({
                     <button
                         type="button"
                         className={styles.iconButton}
-                        aria-label={isPasswordVisible ? 'Hide password' : 'Show password'}
+                        aria-label={isPasswordVisible ? 'Скрыть пароль' : 'Показать пароль'}
                         aria-pressed={isPasswordVisible}
                         disabled={disabled}
                         onClick={() => setIsPasswordVisible((visible) => !visible)}
                     >
-                        <EyeIcon />
+                        <span className={styles.eyeIcon} aria-hidden="true" />
                     </button>
                 )}
             </div>

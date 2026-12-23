@@ -223,7 +223,7 @@ export const InputDisabled: Story = {
     },
 };
 
-export const InputAllStates: Story = {
+export const InputVariants: Story = {
     parameters: {
         width: 2 * 279 + 24,
         controls: {
@@ -254,7 +254,7 @@ export const PasswordToggleVisibility: Story = {
         value: 'secret-password',
     },
     play: async ({ canvas, userEvent }) => {
-        const passwordInput = canvas.getByLabelText('Password');
+        const passwordInput = canvas.getByDisplayValue('secret-password');
 
         await expect(passwordInput).toHaveAttribute('type', 'password');
         await userEvent.click(canvas.getByRole('button', { name: 'Показать пароль' }));
@@ -266,7 +266,7 @@ export const PasswordToggleVisibility: Story = {
     },
 };
 
-export const PasswordAllStates: Story = {
+export const PasswordVariants: Story = {
     parameters: {
         width: 2 * 279 + 24,
         controls: {
@@ -290,7 +290,7 @@ export const SearchDefault: Story = {
     },
 };
 
-export const SearchAllStates: Story = {
+export const SearchVariants: Story = {
     parameters: {
         width: 2 * 279 + 24,
         controls: {
