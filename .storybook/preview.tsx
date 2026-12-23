@@ -22,5 +22,5 @@ export default definePreview({
             },
         },
     },
-    tags: ['autodocs']
+    tags: ['autodocs'],
 });

@@ -87,6 +87,11 @@ export const Active: Story = {
 };
 
 export const Hover: Story = {
+    parameters: {
+        pseudo: {
+            hover: '#tabs-hover-target',
+        },
+    },
     args: {
         value: 'general',
     },
@@ -103,7 +108,7 @@ export const Hover: Story = {
                 <Tab
                     key={item.value}
                     value={item.value}
-                    className={item.value === args.value ? styles.tabHover : undefined}
+                    id={item.value === args.value ? 'tabs-hover-target' : undefined}
                 >
                     {item.label}
                 </Tab>
@@ -113,6 +118,11 @@ export const Hover: Story = {
 };
 
 export const Focus: Story = {
+    parameters: {
+        pseudo: {
+            focus: '#tabs-focus-target',
+        },
+    },
     args: {
         value: 'devices',
     },
@@ -136,6 +146,7 @@ export const Focus: Story = {
                     <Tab
                         key={item.value}
                         value={item.value}
+                        id={item.value === args.value ? 'tabs-focus-target' : undefined}
                         ref={item.value === args.value ? ref : undefined}
                     >
                         {item.label}

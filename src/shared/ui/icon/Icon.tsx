@@ -1,4 +1,4 @@
-import type {CSSProperties} from 'react';
+import type { CSSProperties } from 'react';
 import styles from './Icon.module.css';
 
 export type IconSource = string | { src: string };
@@ -11,7 +11,7 @@ export type IconProps = {
     className?: string;
 };
 
-export function Icon({src, size = 24, color, label, className}: IconProps) {
+export function Icon({ src, size = 24, color, label, className }: IconProps) {
     const source = typeof src === 'string' ? src : src.src;
     const classNames = [styles.icon, className].filter(Boolean).join(' ');
     const maskSource = `url("${source}")`;

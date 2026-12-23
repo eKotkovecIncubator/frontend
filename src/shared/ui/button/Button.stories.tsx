@@ -1,5 +1,5 @@
-import type {Meta, StoryObj} from '@storybook/nextjs-vite';
-import {Button} from './Button';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { Button } from './Button';
 
 const meta = {
     title: 'Shared UI/Button',
@@ -18,16 +18,16 @@ const meta = {
         disabled: {
             control: 'boolean',
         },
-        className: {table: {disable: true}},
-        focusableWhenDisabled: {table: {disable: true}},
-        nativeButton: {table: {disable: true}},
-        render: {table: {disable: true}},
-        style: {table: {disable: true}},
+        className: { table: { disable: true } },
+        focusableWhenDisabled: { table: { disable: true } },
+        nativeButton: { table: { disable: true } },
+        render: { table: { disable: true } },
+        style: { table: { disable: true } },
     },
     parameters: {
         layout: 'centered',
     },
-    tags: ['autodocs']
+    tags: ['autodocs'],
 } satisfies Meta<typeof Button>;
 
 export default meta;

@@ -44,6 +44,10 @@
     box-shadow: 0 0 0 2px var(--color-accent-700);
 }
 
+.textarea:hover:not(:disabled, :focus) {
+    border-color: var(--color-light-100);
+}
+
 .textarea:disabled {
     border-color: var(--color-dark-100);
     background-color: var(--color-dark-500);
@@ -70,12 +74,6 @@
     font-weight: var(--font-weight-regular-text-14);
     line-height: var(--line-height-regular-text-14);
 }
-
 .activeDemo {
     border-color: var(--color-light-100);
-}
-
-.focusDemo {
-    border-color: transparent;
-    box-shadow: 0 0 0 2px var(--color-accent-700);
 }

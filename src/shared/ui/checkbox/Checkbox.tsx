@@ -1,7 +1,9 @@
 'use client';
 
+import checkmarkIcon from '@/shared/assets/icons/checkmark-outline.svg';
+import { Icon } from '@/shared/ui/icon/Icon';
 import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox';
-import type { ComponentProps, ReactNode } from 'react';
+import { useId, type ComponentProps, type ReactNode } from 'react';
 import styles from './Checkbox.module.css';
 
 export type CheckboxProps = Omit<ComponentProps<typeof BaseCheckbox.Root>, 'className'> & {
@@ -10,27 +12,24 @@ export type CheckboxProps = Omit<ComponentProps<typeof BaseCheckbox.Root>, 'clas
 };
 
 function CheckIcon() {
-    return (
-        <svg
-            className={styles.icon}
-            viewBox="0 0 18 18"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-        >
-            <path
-                d="M16 0H2C0.89 0 0 0.9 0 2V16C0 17.1 0.89 18 2 18H16C17.11 18 18 17.1 18 16V2C18 0.9 17.11 0 16 0ZM7 14L2 9L3.41 7.59L7 11.17L14.59 3.58L16 5L7 14Z"
-                fill="currentColor"
-            />
-        </svg>
-    );
+    return <Icon className={styles.icon} src={checkmarkIcon} size={14} />;
 }
 
 export function Checkbox({ className, label, disabled, ...props }: CheckboxProps) {
+    const labelId = useId();
+    const hasLabel = label !== undefined && label !== null;
+    const ariaLabelledBy =
+        [props['aria-labelledby'], hasLabel ? labelId : undefined].filter(Boolean).join(' ') ||
+        undefined;
     const rootClassNames = [styles.checkbox, className].filter(Boolean).join(' ');
 
     const checkboxElement = (
-        <BaseCheckbox.Root className={rootClassNames} disabled={disabled} {...props}>
+        <BaseCheckbox.Root
+            className={rootClassNames}
+            disabled={disabled}
+            {...props}
+            aria-labelledby={ariaLabelledBy}
+        >
             <span className={styles.box}>
                 <BaseCheckbox.Indicator className={styles.indicator}>
                     <CheckIcon />
@@ -39,7 +38,7 @@ export function Checkbox({ className, label, disabled, ...props }: CheckboxProps
         </BaseCheckbox.Root>
     );
 
-    if (!label) {
+    if (!hasLabel) {
         return checkboxElement;
     }
 
@@ -50,7 +49,9 @@ export function Checkbox({ className, label, disabled, ...props }: CheckboxProps
     return (
         <label className={wrapperClassNames}>
             {checkboxElement}
-            <span className={styles.label}>{label}</span>
+            <span id={labelId} className={styles.label}>
+                {label}
+            </span>
         </label>
     );
 }

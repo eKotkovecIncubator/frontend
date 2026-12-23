@@ -60,11 +60,11 @@
     transition: background-color 120ms ease;
 }
 
-.radio:hover:not(:disabled):not([data-disabled])::before {
+.radio:hover:not(:disabled, [data-disabled])::before {
     background-color: var(--color-dark-300);
 }
 
-.radio:active:not(:disabled):not([data-disabled])::before {
+.radio:active:not(:disabled, [data-disabled])::before {
     background-color: var(--color-dark-100);
 }
 
@@ -117,5 +117,3 @@
     font-weight: var(--font-weight-regular-text-14);
     line-height: var(--line-height-regular-text-14);
 }
-
-

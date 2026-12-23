@@ -46,19 +46,31 @@ export const Error: Story = {
 };
 
 export const Hover: Story = {
+    parameters: {
+        pseudo: {
+            hover: '#textarea-hover-target',
+        },
+    },
     args: {
         label: 'Text-area',
         placeholder: 'Text-area',
     },
+    render: (args) => <Textarea {...args} id="textarea-hover-target" />,
 };
 
 export const Focus: Story = {
+    parameters: {
+        pseudo: {
+            focus: '#textarea-focus-target',
+        },
+    },
     args: {
         label: 'Text-area',
         placeholder: 'Text-area',
         defaultValue: 'Text-area',
+        autoFocus: true,
     },
-    render: (args) => <Textarea {...args} className={styles.focusDemo} />,
+    render: (args) => <Textarea {...args} id="textarea-focus-target" />,
 };
 
 export const Disabled: Story = {

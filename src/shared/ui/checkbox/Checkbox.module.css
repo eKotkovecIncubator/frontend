@@ -40,11 +40,11 @@
     transition: background-color 120ms ease;
 }
 
-.checkbox:hover:not(:disabled)::before {
+.checkbox:hover:not([data-disabled])::before {
     background-color: var(--color-dark-300);
 }
 
-.checkbox:active:not(:disabled)::before {
+.checkbox:active:not([data-disabled])::before {
     background-color: var(--color-dark-100);
 }
 
@@ -52,7 +52,7 @@
     background-color: var(--color-dark-500);
 }
 
-.checkbox:disabled {
+.checkbox[data-disabled] {
     cursor: not-allowed;
 }
 
@@ -75,14 +75,14 @@
 
 .checkbox[data-checked] .box {
     border-color: var(--color-light-100);
-    background-color: var(--color-dark-900);
+    background-color: var(--color-light-100);
 }
 
-.checkbox:disabled .box {
+.checkbox[data-disabled] .box {
     border-color: var(--color-light-900);
 }
 
-.checkbox[data-checked]:disabled .box {
+.checkbox[data-checked][data-disabled] .box {
     border-color: var(--color-light-700);
     background-color: var(--color-light-700);
 }
@@ -93,18 +93,17 @@
     height: 18px;
     align-items: center;
     justify-content: center;
-    color: var(--color-light-100);
+    color: var(--color-dark-900);
 }
 
-.checkbox:disabled .indicator {
+.checkbox[data-disabled] .indicator {
     color: var(--color-dark-100);
 }
 
 .icon {
     display: block;
-    width: 18px;
-    height: 18px;
-    fill: currentColor;
+    width: 14px;
+    height: 14px;
 }
 
 .label {

@@ -1,4 +1,4 @@
-import type {Meta, StoryObj} from '@storybook/nextjs-vite';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import bookmarkIcon from '@/shared/assets/icons/bookmark-outline.svg';
 import homeIcon from '@/shared/assets/icons/home-outline.svg';
 import logoutIcon from '@/shared/assets/icons/log-out-outline.svg';
@@ -7,31 +7,31 @@ import personIcon from '@/shared/assets/icons/person-outline.svg';
 import searchIcon from '@/shared/assets/icons/search-outline.svg';
 import statisticsIcon from '@/shared/assets/icons/trending-up-outline.svg';
 import createIcon from '@/shared/assets/icons/plus-square-outline.svg';
-import {Icon} from './Icon';
+import { Icon } from './Icon';
 import styles from './Icon.stories.module.css';
 
 const icons = [
-    {label: 'Feed', src: homeIcon},
-    {label: 'Create', src: createIcon},
-    {label: 'My Profile', src: personIcon},
-    {label: 'Messenger', src: messageIcon},
-    {label: 'Search', src: searchIcon},
-    {label: 'Statistics', src: statisticsIcon},
-    {label: 'Favorites', src: bookmarkIcon},
-    {label: 'Log Out', src: logoutIcon},
+    { label: 'Feed', src: homeIcon },
+    { label: 'Create', src: createIcon },
+    { label: 'My Profile', src: personIcon },
+    { label: 'Messenger', src: messageIcon },
+    { label: 'Search', src: searchIcon },
+    { label: 'Statistics', src: statisticsIcon },
+    { label: 'Favorites', src: bookmarkIcon },
+    { label: 'Log Out', src: logoutIcon },
 ];
 
 const meta = {
     title: 'Shared UI/Icon',
     component: Icon,
-    args: {src: homeIcon, size: 24, color: '#171717'},
+    args: { src: homeIcon, size: 24, color: 'var(--color-light-100)' },
     argTypes: {
-        src: {table: {disable: true}},
-        className: {table: {disable: true}},
-        color: {control: 'color'},
+        src: { table: { disable: true } },
+        className: { table: { disable: true } },
+        color: { control: 'color' },
     },
-    parameters: {layout: 'centered'},
-    tags: ['autodocs']
+    parameters: { layout: 'centered' },
+    tags: ['autodocs'],
 } satisfies Meta<typeof Icon>;
 
 export default meta;
@@ -44,7 +44,7 @@ export const SidebarIcons: Story = {
         <div className={styles.grid}>
             {icons.map((icon) => (
                 <div className={styles.item} key={icon.label}>
-                    <Icon src={icon.src} size={20} color="var(--color-dark-900)"/>
+                    <Icon src={icon.src} size={20} color="var(--color-light-100)" />
                     <span>{icon.label}</span>
                 </div>
             ))}

@@ -1,18 +1,29 @@
+'use client';
+
 import bookmarkIcon from '@/shared/assets/icons/bookmark-outline.svg';
+import bookmarkActiveIcon from '@/shared/assets/icons/bookmark.svg';
 import createIcon from '@/shared/assets/icons/plus-square-outline.svg';
+import createActiveIcon from '@/shared/assets/icons/plus-square.svg';
 import homeIcon from '@/shared/assets/icons/home-outline.svg';
+import homeActiveIcon from '@/shared/assets/icons/home.svg';
 import logoutIcon from '@/shared/assets/icons/log-out-outline.svg';
 import messageIcon from '@/shared/assets/icons/message-circle-outline.svg';
+import messageActiveIcon from '@/shared/assets/icons/message-circle.svg';
 import personIcon from '@/shared/assets/icons/person-outline.svg';
+import personActiveIcon from '@/shared/assets/icons/person.svg';
 import searchIcon from '@/shared/assets/icons/search-outline.svg';
+import searchActiveIcon from '@/shared/assets/icons/search.svg';
 import statisticsIcon from '@/shared/assets/icons/trending-up-outline.svg';
-import {Icon, type IconSource} from '@/shared/ui/icon/Icon';
+import statisticsActiveIcon from '@/shared/assets/icons/trending-up.svg';
+import { Icon, type IconSource } from '@/shared/ui/icon/Icon';
 import styles from './Sidebars.module.css';
 
 export type SidebarItem = {
+    id: string;
     label: string;
     href: string;
     icon: IconSource;
+    activeIcon?: IconSource;
 };
 
 export type SidebarState = 'default' | 'active' | 'hover' | 'focus' | 'disabled';
@@ -28,45 +39,85 @@ export type SidebarsProps = {
 };
 
 const defaultItems: SidebarItem[] = [
-    {label: 'Feed', href: '#feed', icon: homeIcon},
-    {label: 'Create', href: '#create', icon: createIcon},
-    {label: 'My Profile', href: '#profile', icon: personIcon},
-    {label: 'Messenger', href: '#messenger', icon: messageIcon},
-    {label: 'Search', href: '#search', icon: searchIcon},
+    { id: 'feed', label: 'Feed', href: '#feed', icon: homeIcon, activeIcon: homeActiveIcon },
+    {
+        id: 'create',
+        label: 'Create',
+        href: '#create',
+        icon: createIcon,
+        activeIcon: createActiveIcon,
+    },
+    {
+        id: 'profile',
+        label: 'My Profile',
+        href: '#profile',
+        icon: personIcon,
+        activeIcon: personActiveIcon,
+    },
+    {
+        id: 'messenger',
+        label: 'Messenger',
+        href: '#messenger',
+        icon: messageIcon,
+        activeIcon: messageActiveIcon,
+    },
+    {
+        id: 'search',
+        label: 'Search',
+        href: '#search',
+        icon: searchIcon,
+        activeIcon: searchActiveIcon,
+    },
 ];
 
 const defaultSecondaryItems: SidebarItem[] = [
-    {label: 'Statistics', href: '#statistics', icon: statisticsIcon},
-    {label: 'Favorites', href: '#favorites', icon: bookmarkIcon},
+    {
+        id: 'statistics',
+        label: 'Statistics',
+        href: '#statistics',
+        icon: statisticsIcon,
+        activeIcon: statisticsActiveIcon,
+    },
+    {
+        id: 'favorites',
+        label: 'Favorites',
+        href: '#favorites',
+        icon: bookmarkIcon,
+        activeIcon: bookmarkActiveIcon,
+    },
 ];
 
 export function Sidebars({
-                             activeItem = '',
-                             disabled = false,
-                             state = 'default',
-                             className,
-                             items = defaultItems,
-                             secondaryItems = defaultSecondaryItems,
-                             onLogout,
-                         }: SidebarsProps) {
-
+    activeItem = '',
+    disabled = false,
+    state = 'default',
+    className,
+    items = defaultItems,
+    secondaryItems = defaultSecondaryItems,
+    onLogout,
+}: SidebarsProps) {
     const isDisabled = disabled || state === 'disabled';
     const classNames = [styles.sidebar, className].filter(Boolean).join(' ');
 
-    const renderItem = ({label, href, icon}: SidebarItem) => {
-        const isActive = label === activeItem;
+    const renderItem = ({ id, label, href, icon, activeIcon }: SidebarItem) => {
+        const isActive = id === activeItem;
 
         return (
-            <li key={label}>
+            <li key={id}>
                 <a
-                    className={[styles.link, isActive && !isDisabled && styles.active].filter(Boolean).join(' ')}
+                    className={[styles.link, isActive && !isDisabled && styles.active]
+                        .filter(Boolean)
+                        .join(' ')}
                     href={href}
                     aria-current={isActive && !isDisabled ? 'page' : undefined}
                     aria-disabled={isDisabled || undefined}
                     tabIndex={isDisabled ? -1 : undefined}
                     onClick={isDisabled ? (event) => event.preventDefault() : undefined}
                 >
-                    <Icon className={styles.icon} src={icon}/>
+                    <Icon
+                        className={styles.icon}
+                        src={isActive && activeIcon ? activeIcon : icon}
+                    />
                     <span>{label}</span>
                 </a>
             </li>
@@ -75,9 +126,7 @@ export function Sidebars({
 
     return (
         <nav className={classNames} aria-label="Main navigation" data-preview-state={state}>
-            <ul className={styles.list}>
-                {items.map(renderItem)}
-            </ul>
+            <ul className={styles.list}>{items.map(renderItem)}</ul>
             {secondaryItems.length > 0 && (
                 <ul className={`${styles.list} ${styles.secondaryList}`}>
                     {secondaryItems.map(renderItem)}
@@ -89,7 +138,7 @@ export function Sidebars({
                 disabled={isDisabled}
                 onClick={onLogout}
             >
-                <Icon className={styles.icon} src={logoutIcon}/>
+                <Icon className={styles.icon} src={logoutIcon} />
                 <span>Log Out</span>
             </button>
         </nav>

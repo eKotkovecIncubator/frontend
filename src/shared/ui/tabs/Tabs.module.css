@@ -14,7 +14,7 @@
     border: 0;
     background-color: transparent;
     color: var(--color-dark-100);
-    font-family: system-ui, sans-serif;
+    font-family: inherit;
     font-size: var(--font-size-h3);
     font-weight: var(--font-weight-h3);
     line-height: var(--line-height-h3);
@@ -47,6 +47,7 @@
 }
 
 .tab[aria-selected='true'] {
+    background-color: color-mix(in srgb, var(--color-accent-100) 15%, transparent);
     color: var(--color-accent-500);
 }
 
@@ -73,6 +74,17 @@
     cursor: not-allowed;
 }
 
+.tab[aria-disabled='true']:not([aria-selected='true']),
+.tab:disabled:not([aria-selected='true']) {
+    color: var(--color-dark-100);
+    opacity: 0.5;
+}
+
+.tab[aria-disabled='true'][aria-selected='true'],
+.tab:disabled[aria-selected='true'] {
+    color: var(--color-accent-900);
+}
+
 .tab:disabled::after,
 .tab[aria-disabled='true']::after {
     background-color: transparent;
@@ -80,10 +92,6 @@
 
 .tabActiveBg {
     background-color: color-mix(in srgb, var(--color-accent-100) 15%, transparent);
-}
-
-.tabHover {
-    background-color: color-mix(in srgb, var(--color-accent-900) 15%, transparent);
 }
 
 .tabInactiveDemo {
