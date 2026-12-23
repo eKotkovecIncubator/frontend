@@ -1,0 +1,116 @@
+.list {
+    display: flex;
+    width: 100%;
+}
+
+.tab {
+    flex: 1;
+    position: relative;
+    display: inline-flex;
+    height: 36px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 24px;
+    border: 0;
+    background-color: transparent;
+    color: var(--color-dark-100);
+    font-family: system-ui, sans-serif;
+    font-size: var(--font-size-h3);
+    font-weight: var(--font-weight-h3);
+    line-height: var(--line-height-h3);
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        background-color 120ms ease,
+        color 120ms ease;
+}
+
+.tab::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    background-color: var(--color-dark-100);
+}
+
+.tab::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background-color: transparent;
+}
+
+.tab[aria-selected='true'] {
+    color: var(--color-accent-500);
+}
+
+.tab[aria-selected='true']::after {
+    background-color: var(--color-accent-500);
+}
+
+.tab:hover:not(:disabled, [aria-disabled='true']) {
+    background-color: color-mix(in srgb, var(--color-accent-900) 15%, transparent);
+}
+
+.tab:active:not(:disabled, [aria-disabled='true']) {
+    background-color: color-mix(in srgb, var(--color-accent-100) 15%, transparent);
+}
+
+.tab:focus-visible {
+    outline: 2px solid var(--color-accent-700);
+    outline-offset: 0;
+    border-radius: 3px;
+}
+
+.tab:disabled,
+.tab[aria-disabled='true'] {
+    cursor: not-allowed;
+}
+
+.tab:disabled::after,
+.tab[aria-disabled='true']::after {
+    background-color: transparent;
+}
+
+.tabActiveBg {
+    background-color: color-mix(in srgb, var(--color-accent-100) 15%, transparent);
+}
+
+.tabHover {
+    background-color: color-mix(in srgb, var(--color-accent-900) 15%, transparent);
+}
+
+.tabInactiveDemo {
+    color: var(--color-dark-100);
+}
+
+.tabInactiveDemo::after {
+    background-color: var(--color-dark-100);
+}
+
+.tab.tabDisabledActive,
+.tab.tabDisabledActive[aria-selected='true'] {
+    color: var(--color-accent-900);
+}
+
+.tab.tabDisabledActive::after,
+.tab.tabDisabledActive[aria-selected='true']::after {
+    background-color: var(--color-accent-900);
+}
+
+.tab.tabDisabledInactive,
+.tab.tabDisabledInactive[aria-selected='true'] {
+    color: var(--color-dark-100);
+    opacity: 0.5;
+}
+
+.tab.tabDisabledInactive::after,
+.tab.tabDisabledInactive[aria-selected='true']::after {
+    background-color: var(--color-dark-100);
+}
