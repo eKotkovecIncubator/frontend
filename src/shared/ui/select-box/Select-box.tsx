@@ -15,22 +15,25 @@ export interface SelectProps {
     placeholder?: string;
     disabled?: boolean;
     label?: string;
+    value?: string | null;
     onValueChange?: (value: string | null) => void;
 }
 
 export function SelectBox({
-                              options,
-                              placeholder = 'Select-box',
-                              defaultValue,
-                              disabled = false,
-                              label,
-                              onValueChange,
-                          }: SelectProps) {
+    options,
+    placeholder = 'Select-box',
+    defaultValue,
+    disabled = false,
+    label,
+    value,
+    onValueChange,
+}: SelectProps) {
     return (
         <BaseSelect.Root
             items={options}
             defaultValue={defaultValue ?? null}
             disabled={disabled}
+            value={value}
             onValueChange={onValueChange}
         >
             {label && <BaseSelect.Label className={styles.label}>{label}</BaseSelect.Label>}

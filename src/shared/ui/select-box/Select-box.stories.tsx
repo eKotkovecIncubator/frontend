@@ -8,9 +8,9 @@ type StoryArgs = ComponentProps<typeof SelectBox> & {
 };
 
 const defaultOptions = [
-    { label: 'Дизайн', value: 'design' },
-    { label: 'Разработка', value: 'development' },
-    { label: 'Маркетинг', value: 'marketing' },
+    { label: 'Variant 1', value: 'option1' },
+    { label: 'Variant 2', value: 'option2 ' },
+    { label: 'Variant 3', value: 'option3' },
 ];
 
 const meta = {
@@ -18,7 +18,7 @@ const meta = {
     component: SelectBox,
     args: {
         options: defaultOptions,
-        label: 'Направление',
+        label: 'Select variant',
         showLabel: true,
     },
     argTypes: {
@@ -57,7 +57,7 @@ export const Disabled: Story = {
 export const LongList: Story = {
     args: {
         options: Array.from({ length: 40 }, (_, index) => ({
-            label: `Вариант ${index + 1}`,
+            label: `Variant ${index + 1}`,
             value: `option-${index + 1}`,
         })),
     },
