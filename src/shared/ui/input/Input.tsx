@@ -3,7 +3,11 @@
 import { Field } from '@base-ui/react/field';
 import { Input as BaseInput } from '@base-ui/react/input';
 import { type ComponentProps, type ReactNode, useRef, useState } from 'react';
+import eyeIcon from '../../assets/icons/eye-outline.svg';
+import eyeOffIcon from '../../assets/icons/eye-off-outline.svg';
+import searchIcon from '../../assets/icons/search-outline.svg';
 import styles from './Input.module.css';
+import { Icon } from '@/shared/ui/icon/Icon';
 
 export type InputType = 'text' | 'email' | 'password' | 'search' | 'tel' | 'url' | 'number';
 
@@ -46,7 +50,7 @@ export function Input({
         >
             {label && <Field.Label className={styles.label}>{label}</Field.Label>}
             <div className={controlClassNames} data-keyboard-focus={isKeyboardFocused || undefined}>
-                {isSearch && <span className={styles.searchIcon} aria-hidden="true" />}
+                {isSearch && <Icon className={styles.searchIcon} size={20} src={searchIcon} />}
                 <BaseInput
                     {...props}
                     className={styles.input}
@@ -72,7 +76,6 @@ export function Input({
                     }}
                     onBlur={(event) => {
                         setIsKeyboardFocused(false);
-                        isPointerDown.current = false;
                         onBlur?.(event);
                     }}
                 />
@@ -83,9 +86,28 @@ export function Input({
                         aria-label={isPasswordVisible ? 'Скрыть пароль' : 'Показать пароль'}
                         aria-pressed={isPasswordVisible}
                         disabled={disabled}
+                        onPointerDown={() => {
+                            isPointerDown.current = true;
+                            setIsKeyboardFocused(false);
+                        }}
+                        onPointerUp={() => {
+                            isPointerDown.current = false;
+                        }}
+                        onFocus={() => {
+                            setIsKeyboardFocused(!isPointerDown.current);
+                            isPointerDown.current = false;
+                        }}
+                        onBlur={() => {
+                            setIsKeyboardFocused(false);
+                            isPointerDown.current = false;
+                        }}
                         onClick={() => setIsPasswordVisible((visible) => !visible)}
                     >
-                        <span className={styles.eyeIcon} aria-hidden="true" />
+                        <Icon
+                            className={styles.eyeIcon}
+                            size={24}
+                            src={isPasswordVisible ? eyeOffIcon : eyeIcon}
+                        />
                     </button>
                 )}
             </div>

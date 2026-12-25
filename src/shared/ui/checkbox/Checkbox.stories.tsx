@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { Checkbox } from './Checkbox';
 
 const meta = {
-    title: 'Shared UI/Checkbox',
+    title: 'Components/Checkbox',
     component: Checkbox,
     args: {
         label: 'Check-box',

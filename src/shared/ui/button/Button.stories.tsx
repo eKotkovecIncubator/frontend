@@ -1,8 +1,8 @@
-import type {Meta, StoryObj} from '@storybook/nextjs-vite';
-import {Button} from './Button';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { Button } from './Button';
 
 const meta = {
-    title: 'Shared UI/Button',
+    title: 'Components/Button',
     component: Button,
     args: {
         children: 'Button',
@@ -18,15 +18,16 @@ const meta = {
         disabled: {
             control: 'boolean',
         },
-        className: {table: {disable: true}},
-        focusableWhenDisabled: {table: {disable: true}},
-        nativeButton: {table: {disable: true}},
-        render: {table: {disable: true}},
-        style: {table: {disable: true}},
+        className: { table: { disable: true } },
+        focusableWhenDisabled: { table: { disable: true } },
+        nativeButton: { table: { disable: true } },
+        render: { table: { disable: true } },
+        style: { table: { disable: true } },
     },
     parameters: {
         layout: 'centered',
     },
+    tags: ['autodocs'],
 } satisfies Meta<typeof Button>;
 
 export default meta;
@@ -61,16 +62,4 @@ export const Disabled: Story = {
         variant: 'primary',
         disabled: true,
     },
-};
-
-export const Variants: Story = {
-    render: (args) => (
-        <div style={{display: 'grid', gap: 16, justifyItems: 'start'}}>
-            {(['primary', 'secondary', 'outline', 'text'] as const).map((variant) => (
-                <Button key={variant} {...args} variant={variant}>
-                    Button
-                </Button>
-            ))}
-        </div>
-    ),
 };

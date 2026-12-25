@@ -1,0 +1,103 @@
+.sidebar {
+    display: flex;
+    width: clamp(200px, 16vw, 240px);
+    max-width: 100%;
+    flex-direction: column;
+    padding: clamp(40px, 3.8vw, 52px) clamp(32px, 3.8vw, 52px) 32px;
+    border-right: 1px solid var(--color-dark-300);
+    background: var(--color-dark-700);
+    color: var(--color-light-100);
+    font-size: var(--font-size-medium-text-14);
+    font-weight: var(--font-weight-medium-text-14);
+    line-height: var(--line-height-medium-text-14);
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.link,
+.logout {
+    display: flex;
+    min-height: 24px;
+    align-items: center;
+    gap: 12px;
+    padding: 0 4px;
+    border: 0;
+    border-radius: 2px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 120ms ease;
+}
+
+.icon {
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+}
+
+.secondaryList {
+    margin-top: 60px;
+}
+
+.link:hover,
+.logout:hover:not(:disabled),
+.link.active {
+    color: var(--color-accent-500);
+}
+
+.link:focus-visible,
+.logout:focus-visible,
+.sidebar[data-preview-state='focus'] .link:first-child {
+    outline: 1px solid var(--color-accent-500);
+    outline-offset: 1px;
+}
+
+.sidebar[data-preview-state='hover'] .link:first-child {
+    color: var(--color-accent-500);
+}
+
+.sidebar[data-preview-state='active'] .link:first-child {
+    color: var(--color-accent-500);
+}
+
+.sidebar[data-preview-state='disabled'] .link,
+.logout:disabled {
+    color: var(--color-light-900);
+    cursor: not-allowed;
+}
+
+.logout {
+    margin-top: 180px;
+}
+
+@media (width <= 480px) {
+    .sidebar {
+        width: 100%;
+        padding: 16px;
+        border-right: 0;
+        border-bottom: 1px solid var(--color-dark-300);
+    }
+
+    .list {
+        flex-flow: row wrap;
+        gap: 12px 20px;
+    }
+
+    .secondaryList {
+        margin-top: 16px;
+    }
+
+    .logout {
+        margin-top: 16px;
+    }
+}

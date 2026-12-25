@@ -1,7 +1,9 @@
 'use client';
 
 import { Select as BaseSelect } from '@base-ui/react/select';
+import arrowDownIcon from '../../assets/icons/arrow-ios-Down-outline.svg';
 import styles from './Select-box.module.css';
+import { Icon } from '@/shared/ui/icon/Icon';
 
 export interface SelectOption {
     label: string;
@@ -41,14 +43,7 @@ export function SelectBox({
             <BaseSelect.Trigger className={styles.trigger}>
                 <BaseSelect.Value placeholder={placeholder} />
                 <BaseSelect.Icon className={styles.icon}>
-                    <svg viewBox="0 0 16 16" width="16" height="16">
-                        <path
-                            d="M3 6L8 11L13 6"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="1.5"
-                        />
-                    </svg>
+                    <Icon size={16} src={arrowDownIcon} />
                 </BaseSelect.Icon>
             </BaseSelect.Trigger>
 

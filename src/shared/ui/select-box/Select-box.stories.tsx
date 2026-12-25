@@ -1,7 +1,7 @@
 import { SelectBox } from './Select-box';
-import { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { userEvent, within } from 'storybook/test';
-import { ComponentProps } from 'react';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { expect, userEvent, within } from 'storybook/test';
+import type { ComponentProps } from 'react';
 
 type StoryArgs = ComponentProps<typeof SelectBox> & {
     showLabel: boolean;
@@ -9,7 +9,7 @@ type StoryArgs = ComponentProps<typeof SelectBox> & {
 
 const defaultOptions = [
     { label: 'Variant 1', value: 'option1' },
-    { label: 'Variant 2', value: 'option2 ' },
+    { label: 'Variant 2', value: 'option2' },
     { label: 'Variant 3', value: 'option3' },
 ];
 
@@ -45,6 +45,23 @@ export const Active: Story = {
     play: async ({ canvasElement }) => {
         const canvas = within(canvasElement);
         await userEvent.click(canvas.getByRole('combobox'));
+    },
+};
+
+export const Hover: Story = {
+    play: async ({ canvasElement }) => {
+        const canvas = within(canvasElement);
+        await userEvent.hover(canvas.getByRole('combobox'));
+    },
+};
+
+export const Focus: Story = {
+    play: async ({ canvasElement }) => {
+        const canvas = within(canvasElement);
+        const trigger = canvas.getByRole('combobox');
+
+        await userEvent.tab();
+        await expect(trigger).toHaveFocus();
     },
 };
 

@@ -1,0 +1,13 @@
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(100px, 1fr));
+    gap: 20px;
+    color: var(--color-text-primary);
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--font-size-small-text);
+}
