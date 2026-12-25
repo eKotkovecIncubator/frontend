@@ -1,0 +1,175 @@
+/* Values come from the Figma component sets "Input" (303:3482) and "Input search" (316:7901). */
+
+.root {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+}
+
+.label {
+    color: var(--color-light-900);
+    font-size: var(--font-size-regular-text-14);
+    font-weight: var(--font-weight-regular-text-14);
+    line-height: var(--line-height-regular-text-14);
+}
+
+.control {
+    --input-autofill-background: var(--color-dark-700);
+
+    display: flex;
+    height: 36px;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 12px;
+    border: 1px solid var(--color-dark-100);
+    border-radius: 2px;
+    background-color: transparent;
+    color: var(--color-light-100);
+    transition:
+        background-color 120ms ease,
+        border-color 120ms ease;
+}
+
+.search {
+    gap: 9px;
+    color: var(--color-light-900);
+}
+
+.input {
+    width: 100%;
+    min-width: 0;
+    flex: 1;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-light-100);
+    font-family: inherit;
+    font-size: var(--font-size-regular-text-16);
+    font-weight: var(--font-weight-regular-text-16);
+    line-height: var(--line-height-regular-text-16);
+    outline: none;
+}
+
+.input::placeholder {
+    color: var(--color-light-900);
+    opacity: 1;
+}
+
+.input::selection {
+    color: var(--color-light-100);
+    background-color: transparent;
+}
+
+.input:autofill,
+.input:-webkit-autofill {
+    box-shadow: 0 0 0 1000px var(--input-autofill-background) inset;
+    color: var(--color-light-100);
+    -webkit-text-fill-color: var(--color-light-100);
+    caret-color: var(--color-light-100);
+}
+
+/* Hide the native search clear button so the field matches the mock. */
+.input::-webkit-search-cancel-button {
+    appearance: none;
+}
+
+.searchIcon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    background-color: currentcolor;
+    mask: url('../../assets/icons/Layer 2.svg') center / contain no-repeat;
+}
+
+.eyeIcon {
+    display: block;
+    width: 24px;
+    height: 24px;
+    background-color: currentcolor;
+    mask: url('../../assets/icons/eye-outline.svg') center / contain no-repeat;
+}
+
+.iconButton {
+    display: inline-flex;
+    flex-shrink: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 2px;
+    background: transparent;
+    color: var(--color-light-100);
+    cursor: pointer;
+}
+
+.iconButton:focus-visible {
+    outline: 2px solid var(--color-accent-500);
+}
+
+.error {
+    color: var(--color-danger-500);
+    font-size: var(--font-size-regular-text-14);
+    font-weight: var(--font-weight-regular-text-14);
+    line-height: var(--line-height-regular-text-14);
+}
+
+/* Hover */
+.root:not([data-disabled], [data-invalid]) .control:not(:focus-within):hover {
+    border-color: var(--color-light-900);
+}
+
+/* Active: the field is focused and the user is typing. */
+.control:focus-within {
+    --input-autofill-background: var(--color-dark-500);
+
+    border-color: var(--color-light-100);
+    border-width: 1px;
+    background-color: var(--color-dark-500);
+    color: var(--color-light-100);
+    outline: none;
+}
+
+.search:focus-within {
+    --input-autofill-background: var(--color-dark-700);
+
+    background-color: transparent;
+}
+
+.search:focus-within:not([data-keyboard-focus]) .input::placeholder {
+    color: var(--color-light-100);
+}
+
+/* Error */
+.root[data-invalid] .control {
+    border-color: var(--color-danger-500);
+}
+
+.root[data-invalid] .search {
+    color: var(--color-light-100);
+}
+
+/* Focus: keyboard focus shows a 2px ring outside the field. */
+.control[data-keyboard-focus] {
+    --input-autofill-background: var(--color-dark-700);
+
+    border-color: transparent;
+    background-color: transparent;
+    outline: 2px solid var(--color-accent-500);
+}
+
+.search[data-keyboard-focus] {
+    color: var(--color-light-900);
+    outline-color: var(--color-accent-700);
+}
+
+/* Disabled */
+.root[data-disabled] .label,
+.root[data-disabled] .control,
+.root[data-disabled] .input,
+.root[data-disabled] .input::placeholder,
+.root[data-disabled] .iconButton {
+    color: var(--color-dark-100);
+}
+
+.root[data-disabled] .input,
+.root[data-disabled] .iconButton {
+    cursor: not-allowed;
+}
