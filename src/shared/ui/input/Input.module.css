@@ -74,19 +74,11 @@
 }
 
 .searchIcon {
-    width: 20px;
-    height: 20px;
     flex-shrink: 0;
-    background-color: currentcolor;
-    mask: url('../../assets/icons/Layer 2.svg') center / contain no-repeat;
 }
 
 .eyeIcon {
     display: block;
-    width: 24px;
-    height: 24px;
-    background-color: currentcolor;
-    mask: url('../../assets/icons/eye-outline.svg') center / contain no-repeat;
 }
 
 .iconButton {

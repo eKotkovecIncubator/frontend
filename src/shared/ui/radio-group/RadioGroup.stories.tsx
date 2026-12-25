@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { RadioGroup, RadioGroupItem } from './RadioGroup';
 
 const meta = {
-    title: 'Shared UI/RadioGroup',
+    title: 'Components/RadioGroup',
     component: RadioGroup,
     args: {
         defaultValue: '1',

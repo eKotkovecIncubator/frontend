@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { Sidebars } from './Sidebars';
 
 const meta = {
-    title: 'Shared UI/Sidebars',
+    title: 'Components/Sidebars',
     component: Sidebars,
     args: {
         activeItem: '',

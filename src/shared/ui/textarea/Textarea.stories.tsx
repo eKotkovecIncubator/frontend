@@ -3,7 +3,7 @@ import styles from './Textarea.module.css';
 import { Textarea } from './Textarea';
 
 const meta = {
-    title: 'Shared UI/Textarea',
+    title: 'Components/Textarea',
     component: Textarea,
     parameters: {
         layout: 'centered',

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { Button } from './Button';
 
 const meta = {
-    title: 'Shared UI/Button',
+    title: 'Components/Button',
     component: Button,
     args: {
         children: 'Button',

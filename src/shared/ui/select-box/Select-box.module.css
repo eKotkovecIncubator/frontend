@@ -32,16 +32,16 @@
     color: var(--color-light-900);
 }
 
-.trigger[aria-expanded="true"] {
+.trigger[aria-expanded='true'] {
     border-color: var(--color-light-100);
     background: var(--color-dark-500);
 }
 
-.trigger[aria-expanded="true"]:hover {
+.trigger[aria-expanded='true']:hover {
     border-color: var(--color-light-100);
 }
 
-.trigger[aria-expanded="true"] .icon {
+.trigger[aria-expanded='true'] .icon {
     transform: rotate(180deg);
 }
 

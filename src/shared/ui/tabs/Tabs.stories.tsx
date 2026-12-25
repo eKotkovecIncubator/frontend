@@ -4,7 +4,7 @@ import styles from './Tabs.module.css';
 import { Tab, Tabs } from './Tabs';
 
 const meta = {
-    title: 'Shared UI/Tabs',
+    title: 'Components/Tabs',
     component: Tabs,
     parameters: {
         layout: 'centered',

@@ -22,7 +22,7 @@ const icons = [
 ];
 
 const meta = {
-    title: 'Shared UI/Icon',
+    title: 'Components/Icon',
     component: Icon,
     args: { src: homeIcon, size: 24, color: 'var(--color-light-100)' },
     argTypes: {

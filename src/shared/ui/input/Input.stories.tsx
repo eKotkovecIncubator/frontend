@@ -13,14 +13,6 @@ function EmailStatesExample() {
             <State label="Default">
                 <Input label="Email" placeholder="user@email.com" type="email" />
             </State>
-            <State label="Hover">
-                <Input
-                    className="emailHover"
-                    label="Email"
-                    placeholder="user@email.com"
-                    type="email"
-                />
-            </State>
             <State label="Active">
                 <Input
                     className="emailActive"
@@ -29,9 +21,6 @@ function EmailStatesExample() {
                     type="email"
                 />
             </State>
-            <State label="Focus">
-                <Input autoFocus defaultValue="user@email.com" label="Email" type="email" />
-            </State>
             <State label="Error">
                 <Input
                     defaultValue="user@email.com"
@@ -39,6 +28,17 @@ function EmailStatesExample() {
                     label="Email"
                     type="email"
                 />
+            </State>
+            <State label="Hover">
+                <Input
+                    className="emailHover"
+                    label="Email"
+                    placeholder="user@email.com"
+                    type="email"
+                />
+            </State>
+            <State label="Focus">
+                <Input autoFocus defaultValue="user@email.com" label="Email" type="email" />
             </State>
             <State label="Disabled">
                 <Input disabled label="Email" placeholder="user@email.com" type="email" />
@@ -53,14 +53,6 @@ function PasswordStatesExample() {
             <State label="Default">
                 <Input label="Password" placeholder={passwordPlaceholder} type="password" />
             </State>
-            <State label="Hover">
-                <Input
-                    className="passwordHover"
-                    defaultValue="secret"
-                    label="Password"
-                    type="password"
-                />
-            </State>
             <State label="Active">
                 <Input
                     className="passwordActive"
@@ -69,9 +61,6 @@ function PasswordStatesExample() {
                     type="password"
                 />
             </State>
-            <State label="Focus">
-                <Input autoFocus defaultValue="secret" label="Password" type="password" />
-            </State>
             <State label="Error">
                 <Input
                     defaultValue="secret"
@@ -79,6 +68,17 @@ function PasswordStatesExample() {
                     label="Password"
                     type="password"
                 />
+            </State>
+            <State label="Hover">
+                <Input
+                    className="passwordHover"
+                    defaultValue="secret"
+                    label="Password"
+                    type="password"
+                />
+            </State>
+            <State label="Focus">
+                <Input autoFocus defaultValue="secret" label="Password" type="password" />
             </State>
             <State label="Disabled">
                 <Input
@@ -98,14 +98,6 @@ function SearchStatesExample() {
             <State label="Default">
                 <Input aria-label="Поиск" placeholder="search" type="search" />
             </State>
-            <State label="Hover">
-                <Input
-                    aria-label="Поиск"
-                    className="searchHover"
-                    defaultValue="search"
-                    type="search"
-                />
-            </State>
             <State label="Active">
                 <Input
                     aria-label="Поиск"
@@ -114,9 +106,6 @@ function SearchStatesExample() {
                     type="search"
                 />
             </State>
-            <State label="Focus">
-                <Input aria-label="Search" autoFocus defaultValue="search" type="search" />
-            </State>
             <State label="Error">
                 <Input
                     aria-label="Поиск"
@@ -124,6 +113,17 @@ function SearchStatesExample() {
                     errorMessage="Error text"
                     type="search"
                 />
+            </State>
+            <State label="Hover">
+                <Input
+                    aria-label="Поиск"
+                    className="searchHover"
+                    defaultValue="search"
+                    type="search"
+                />
+            </State>
+            <State label="Focus">
+                <Input aria-label="Search" autoFocus defaultValue="search" type="search" />
             </State>
             <State label="Disabled">
                 <Input aria-label="Поиск" disabled placeholder="search" type="search" />
@@ -137,7 +137,7 @@ function StateGrid({ children }: { children: ReactNode }) {
         <div
             style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(2, 279px)',
+                gridTemplateColumns: 'repeat(6, minmax(0, 1fr))',
                 gap: 24,
             }}
         >
@@ -156,7 +156,7 @@ function State({ children, label }: { children: ReactNode; label: string }) {
 }
 
 const meta = {
-    title: 'Shared UI/Input',
+    title: 'Components/Input',
     component: Input,
     args: {
         label: 'Email',
@@ -225,7 +225,7 @@ export const InputDisabled: Story = {
 
 export const InputVariants: Story = {
     parameters: {
-        width: 2 * 279 + 24,
+        width: 6 * 170 + 5 * 24,
         controls: {
             disable: true,
         },
@@ -268,7 +268,7 @@ export const PasswordToggleVisibility: Story = {
 
 export const PasswordVariants: Story = {
     parameters: {
-        width: 2 * 279 + 24,
+        width: 6 * 170 + 5 * 24,
         controls: {
             disable: true,
         },
@@ -292,7 +292,7 @@ export const SearchDefault: Story = {
 
 export const SearchVariants: Story = {
     parameters: {
-        width: 2 * 279 + 24,
+        width: 6 * 170 + 5 * 24,
         controls: {
             disable: true,
         },
